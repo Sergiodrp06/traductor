@@ -1,0 +1,98 @@
+:root{
+  --purple-700:#6a1b9a;
+  --purple-500:#8e24aa;
+  --purple-300:#b066d1;
+  --bg:#f6f4f9;
+  --card:#ffffff;
+  --muted:#666;
+  --success:#2e7d32;
+  --danger:#c62828;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  background:linear-gradient(180deg, #f9f8fb 0%, #f2eef7 100%);
+  color:#222;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding:28px;
+}
+
+.app{
+  max-width:1100px; margin:0 auto;
+}
+
+.app-header{
+  text-align:center; margin-bottom:18px;
+}
+.title{
+  margin:0; font-size:28px; color:var(--purple-700);
+}
+.subtitle{ margin:6px 0 0; color:var(--muted); font-size:13px; }
+
+.tabs{ display:flex; gap:12px; justify-content:center; margin:18px 0; }
+.tab{
+  border-radius:12px; padding:8px 18px; border:none; cursor:pointer; font-weight:600;
+  transition:all .18s ease; background:transparent;
+}
+.tab.card{
+  background:rgba(255,255,255,0.6); box-shadow: 0 2px 8px rgba(16,10,18,0.04);
+  border:1px solid rgba(16,10,18,0.04);
+}
+.tab.active{
+  background: linear-gradient(90deg, var(--purple-500), var(--purple-300));
+  color:white; box-shadow: 0 6px 18px rgba(138,43,226,0.14); transform:translateY(-2px);
+}
+
+.content{ display:block; }
+
+.pane{ display:none; padding:18px; margin-bottom:24px; border-radius:12px; background:var(--card); box-shadow: 0 6px 18px rgba(16,10,18,0.04); }
+.pane.active{ display:block; }
+
+.pane-inner{ max-width:100%; }
+
+.search-row{ display:flex; gap:10px; align-items:center; margin-top:8px; }
+.search-row input{ flex:1; padding:12px 14px; border-radius:10px; border:1px solid #e6dff0; outline:none; font-size:15px; }
+.search-row input:focus{ box-shadow:0 4px 12px rgba(142,36,170,0.08); border-color:var(--purple-300); }
+.primary{
+  background:var(--purple-500); color:#fff; border:none; padding:10px 14px; border-radius:10px; cursor:pointer;
+  box-shadow: 0 6px 18px rgba(142,36,170,0.12);
+}
+.primary:hover{ transform:translateY(-2px); }
+
+.result{ margin-top:14px; padding:12px; border-radius:8px; background:#fbfbfe; border:1px solid #f0eaff; color:#222; min-height:46px; }
+
+.manage-grid{ display:grid; grid-template-columns: 360px 1fr; gap:18px; align-items:start; }
+
+.form-card{ padding:16px; border-radius:10px; background:linear-gradient(180deg,#fff,#fbfbfe); }
+.form-card label{ display:block; font-size:13px; color:var(--muted); margin-top:10px; }
+.form-card input, .form-card textarea{
+  width:100%; padding:10px 12px; margin-top:6px; border-radius:8px; border:1px solid #eee; font-size:14px; outline:none;
+}
+.form-card input:focus, .form-card textarea:focus{ border-color:var(--purple-300); box-shadow: 0 6px 18px rgba(138,43,226,0.06); }
+
+.form-actions{ margin-top:12px; display:flex; gap:10px; }
+.ghost{ background:transparent; border:1px solid #ddd; padding:10px 12px; border-radius:8px; cursor:pointer; }
+.message{ margin-top:10px; font-size:13px; color:var(--muted); min-height:20px; }
+
+.table-card{ padding:12px; border-radius:10px; background:#fff; display:flex; flex-direction:column; gap:10px; }
+.table-header{ display:flex; justify-content:space-between; align-items:center; }
+.table-header h3{ margin:0; color:#333; font-size:16px; }
+.count{ background:linear-gradient(90deg,var(--purple-300),var(--purple-500)); color:white; padding:6px 10px; border-radius:12px; font-weight:700; }
+
+.table-wrap{ overflow:auto; max-height:420px; }
+table{ width:100%; border-collapse:collapse; font-size:14px; }
+th, td{ text-align:left; padding:10px 12px; border-bottom:1px solid #f0eef6; vertical-align:top; }
+thead th{ position:sticky; top:0; background:#fff; z-index:2; font-weight:700; color:#555; }
+
+.actions button{ margin-right:6px; border:none; padding:6px 8px; border-radius:8px; cursor:pointer; font-weight:600; }
+.btn-edit{ background:linear-gradient(90deg,#ffd54f,#ffb300); color:#111; }
+.btn-delete{ background:linear-gradient(90deg,#ef9a9a,#c62828); color:white; }
+
+.app-footer{ text-align:center; margin-top:12px; color:var(--muted); font-size:13px; }
+
+@media (max-width:900px){
+  .manage-grid{ grid-template-columns: 1fr; }
+  .form-card, .table-card{ order:unset; }
+}

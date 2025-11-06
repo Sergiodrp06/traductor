@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Traductor CRUD — Material Morado</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1 class="title">Traductor ES ⇄ EN</h1>
+      <p class="subtitle">Proyecto CRUD — Material Morado</p>
+    </header>
+
+    <section class="tabs">
+      <button id="tabTranslate" class="tab card active">Traducir</button>
+      <button id="tabManage" class="tab card">Gestionar palabras</button>
+    </section>
+
+    <section class="content">
+      <!-- TRANSLATE TAB -->
+      <section id="paneTranslate" class="pane active card">
+        <div class="pane-inner">
+          <h2>Buscar / Traducir</h2>
+          <div class="search-row">
+            <input id="searchInput" placeholder="Escribe palabra en ES o EN" />
+            <button id="btnSearch" class="primary">Traducir</button>
+          </div>
+          <div id="searchResult" class="result"></div>
+        </div>
+      </section>
+
+      <!-- MANAGE TAB -->
+      <section id="paneManage" class="pane card">
+        <div class="pane-inner manage-grid">
+          <div class="form-card">
+            <h2 id="formTitle">Agregar palabra</h2>
+            <form id="wordForm" autocomplete="off">
+              <input type="hidden" id="wordId" />
+              <label>Español</label>
+              <input id="spanish" required />
+              <label>Inglés</label>
+              <input id="english" required />
+              <label>Categoría (opcional)</label>
+              <input id="category" />
+              <label>Ejemplo (opcional)</label>
+              <textarea id="example" rows="3"></textarea>
+
+              <div class="form-actions">
+                <button type="submit" class="primary">Guardar</button>
+                <button type="button" id="btnClear" class="ghost">Limpiar</button>
+              </div>
+
+              <div id="formMessage" class="message"></div>
+            </form>
+          </div>
+
+          <div class="table-card">
+            <div class="table-header">
+              <h3>Lista de palabras</h3>
+              <div class="count" id="wordCount">0</div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Español</th>
+                    <th>Inglés</th>
+                    <th>Categoría</th>
+                    <th>Ejemplo</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="wordList"></tbody>
+              </table>
+            </div>
+            <div id="tableMessage" class="message"></div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <footer class="app-footer">
+      <small>HeidiSQL / MySQL • Backend: Node + Express • Frontend: HTML + JS</small>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
